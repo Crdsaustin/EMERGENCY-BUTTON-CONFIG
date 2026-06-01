@@ -1,0 +1,160 @@
+# Comments start with '#' will be ignored and can be deleted
+
+[globalsetup]
+
+# 0 / 1 can be used
+display_pc_offset = [0]
+
+# 1 / 1.5 / 2 / 2.5 second for long press
+long_press_timing = [1]
+
+
+[mode0]
+keytimes = [1]
+ledmode = [select]
+ledcolor1 = [FF0000][FF0000][FF0000]
+
+# inc1 to inc5 and dec1 to dec5 are supported. Ex. dec5 means PC -5 
+short_up1 = [1][CC][1][127]
+long1 = [1][CC][1][127]
+
+
+[mode1]
+keytimes = [6]
+ledmode = [normal]
+ledcolor1 = [0x00ffff][0x000000][0x000000]
+ledcolor2 = [0x000000][0x00ffff][0x000000]
+ledcolor3 = [0x000000][0x000000][0x00ffff]
+ledcolor4 = [0xff0000][0x000000][0x000000]
+ledcolor5 = [0x000000][0xff0000][0x000000]
+ledcolor6 = [0x000000][0x000000][0xff0000]
+short_up1 = [1][PC][0][-]
+short_up2 = [1][PC][1][-]
+short_up3 = [1][PC][2][-]
+short_up4 = [1][PC][3][-]
+short_up5 = [1][PC][4][-]
+short_up6 = [1][PC][5][-]
+long1 = [1][PC][6][-]
+long2 = [1][PC][7][-]
+long3 = [1][PC][8][-]
+long4 = [1][PC][9][-]
+long5 = [1][PC][10][-]
+long6 = [1][PC][11][-]
+
+
+[mode2]
+keytimes = [1]  
+ledmode = [tap]
+
+ledcolor1 = [0xff0000][0xff0000][0xff0000]
+
+# match the cc number to the tap function of the host device
+short_dw1 = [3][CC][80][127]
+
+
+[mode3]
+keytimes = [1]
+ledmode = [select]
+ledcolor1 = [0xff0000][0xff0000][0xff0000]
+
+# Please refer to the HID keywords in the end of the file
+short_dw1 = [press][HID][-][s] [delay][HID][-][40] [press][HID][-][d] [delay][HID][-][40] [release][HID][-][s] [delay][HID][-][40] [release][HID][-][d] [delay][HID][-][40] [press][HID][-][k] [delay][HID][-][40] [release][HID][-][k]
+# short_dw1 = [send][HID][-][s] [delay][HID][-][1000] [send][HID][-][d] 
+
+
+
+###################################################################################################
+# Firstly, HID commands can only be configured at short_dwX, which is when the key is pressed. Configuration at other key moments will not work. HID commands consist of groups of four [] each, such as [send][HID][Ctrl][A]. The content of the first [] can be one of four options: press/release/send/delay, representing key press, key release, key value send, and pure delay, respectively. When it is pure delay (delay), the value in the fourth [] is the delay time in milliseconds, such as 100, which represents a delay of 100ms. Note that send is equivalent to a quick press+release. Using press+release can simulate a situation where one key is pressed while another key has not been released yet. When combined with the delay command, it can be used to design key actions for combos in games like King of Fighters '98.
+# 
+# The second [] is fixed as HID, capitalized. The content of the third [] can be one of the following values, representing the first part of compound key combinations. Use '-' if it's not a compound key.
+# 
+# Ctrl
+# Shift
+# Alt
+# Option
+# Windows
+# -
+# 
+# The content of the fourth [] can be one of the following key values. When the content of the first [] is release, the content of the fourth [] can be all, representing releasing all currently pressed keys. Note that once the press key is used, you must configure the release operation of the corresponding key or release all operation.
+# 
+# SPACE
+# ESC
+# Caps
+# PageUp
+# PageDown
+# Up
+# Down
+# Left
+# Right
+# End
+# Enter
+# Table
+# Home
+# Ins
+# Del
+# PrintS
+# Pause
+# BackSpace
+# F1
+# F2
+# F3
+# F4
+# F5
+# F6
+# F7
+# F8
+# F9
+# F10
+# F11
+# F12
+# 1
+# 2
+# 3
+# 4
+# 5
+# 6
+# 7
+# 8
+# 9
+# 0
+# A
+# B
+# C
+# D
+# E
+# F
+# G
+# H
+# I
+# J
+# K
+# L
+# M
+# N
+# O
+# P
+# Q
+# R
+# S
+# T
+# U
+# V
+# W
+# X
+# Y
+# Z
+# Mouse_L
+# Mouse_R
+# 
+# For example:
+# [send][HID][-][SPACE] represents simulating a space key press.
+# [send][HID][-][Mouse_L] represents simulating a left mouse button click.
+# [send][HID][Ctrl][A] represents simulating a select all operation.
+# [send][HID][-][Left] represents simulating a left arrow key press.
+# [send][HID][-][A][send][HID][-][B][send][HID][-][C] represents sequentially pressing A, B, and C keys.
+# [press][HID][-][s] [delay][HID][-][40] [press][HID][-][d] [delay][HID][-][40] [release][HID][-][s] [delay][HID][-][40] [release][HID][-][d] [delay][HID][-][40] [press][HID][-][k] [delay][HID][-][40] [release][HID][-][k]
+# The above command is lengthy; note that it cannot be broken into lines. 
+# It represents pressing s, delaying 40ms, pressing d, delaying 40ms, 
+# releasing s, delaying 40ms, releasing d, delaying 40ms, pressing k, 
+# delaying 40ms, and releasing k. This sequence of commands implements 
+# a combo move sd+k in King of Fighters '98.
